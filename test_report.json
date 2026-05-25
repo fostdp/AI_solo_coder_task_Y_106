@@ -1,0 +1,220 @@
+{
+  "timestamp": "2026-05-18T12:08:17.004Z",
+  "summary": {
+    "total": 40,
+    "passed": 40,
+    "failed": 0,
+    "passRate": "100.00%"
+  },
+  "testResults": [
+    {
+      "name": "纠缠度=0时保真度应在随机水平[0.2, 0.7]范围内",
+      "passed": true,
+      "details": "值=0.480001, 范围=[0.200000, 0.700000]"
+    },
+    {
+      "name": "纠缠度=1时保真度应比纠缠度=0时至少高0.1",
+      "passed": true,
+      "details": "值=0.862207, 阈值=0.580001"
+    },
+    {
+      "name": "保真度随纠缠度增加应呈非递减趋势",
+      "passed": true,
+      "details": "检测到保真度随纠缠度增加而显著下降的情况"
+    },
+    {
+      "name": "纠缠度>=0.7时平均保真度应高于随机水平(>0.3)",
+      "passed": true,
+      "details": "值=0.790094, 阈值=0.300000"
+    },
+    {
+      "name": "振幅阻尼为0时应获得最高保真度",
+      "passed": true,
+      "details": "实际值=0.864825, 期望值=0.864825, 差值=0.000000, 容差=0.01"
+    },
+    {
+      "name": "振幅阻尼=0.9时保真度应比无噪声时至少低0.05",
+      "passed": true,
+      "details": "值=0.613344, 阈值=0.814825"
+    },
+    {
+      "name": "保真度随振幅阻尼增加应呈衰减趋势",
+      "passed": true,
+      "details": "检测到保真度随振幅阻尼增加而显著上升的情况"
+    },
+    {
+      "name": "相位阻尼为0时应获得最高保真度",
+      "passed": true,
+      "details": "实际值=0.856901, 期望值=0.856901, 差值=0.000000, 容差=0.01"
+    },
+    {
+      "name": "相位阻尼=0.9时保真度应比无噪声时至少低0.1",
+      "passed": true,
+      "details": "值=0.582614, 阈值=0.756901"
+    },
+    {
+      "name": "相同强度下相位阻尼对保真度的影响不应显著大于振幅阻尼",
+      "passed": true,
+      "details": "相位阻尼保真度=0.7248, 振幅阻尼保真度=0.7113"
+    },
+    {
+      "name": "振幅阻尼γ=0.5时保真度应接近理论预测值",
+      "passed": true,
+      "details": "值=0.711319, 范围=[0.398619, 0.898619]"
+    },
+    {
+      "name": "返回结果应包含initialDensityMatrix字段",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "初始密度矩阵应包含rho00",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "初始密度矩阵应包含rho01Real",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "初始密度矩阵应包含rho01Imag",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "初始密度矩阵应包含rho10Real",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "初始密度矩阵应包含rho10Imag",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "初始密度矩阵应包含rho11",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "初始密度矩阵迹应为1",
+      "passed": true,
+      "details": "实际值=1.000000, 期望值=1.000000, 差值=0.000000, 容差=0.01"
+    },
+    {
+      "name": "初始rho00应非负",
+      "passed": true,
+      "details": "值=0.640000, 阈值=-0.010000"
+    },
+    {
+      "name": "初始rho11应非负",
+      "passed": true,
+      "details": "值=0.360000, 阈值=-0.010000"
+    },
+    {
+      "name": "初始rho00应等于|α|²=0.6400",
+      "passed": true,
+      "details": "实际值=0.640000, 期望值=0.640000, 差值=0.000000, 容差=0.01"
+    },
+    {
+      "name": "返回结果应包含finalDensityMatrix字段",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "最终密度矩阵应包含rho00",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "最终密度矩阵应包含rho01Real",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "最终密度矩阵应包含rho01Imag",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "最终密度矩阵应包含rho10Real",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "最终密度矩阵应包含rho10Imag",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "最终密度矩阵应包含rho11",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "最终密度矩阵迹应为1",
+      "passed": true,
+      "details": "实际值=1.000000, 期望值=1.000000, 差值=0.000000, 容差=0.01"
+    },
+    {
+      "name": "最终rho00应非负",
+      "passed": true,
+      "details": "值=0.855565, 阈值=-0.010000"
+    },
+    {
+      "name": "最终rho11应非负",
+      "passed": true,
+      "details": "值=0.144435, 阈值=-0.010000"
+    },
+    {
+      "name": "最终rho00应与finalState.prob0一致",
+      "passed": true,
+      "details": "实际值=0.855565, 期望值=0.855565, 差值=0.000000, 容差=0.02"
+    },
+    {
+      "name": "初始态纯度应为1（纯态）",
+      "passed": true,
+      "details": "值=1.000000, 范围=[0.990000, 1.010000]"
+    },
+    {
+      "name": "结果应包含entanglementDegree",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "结果应包含teleportationSuccessful",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "结果应包含noiseParams",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "|0⟩态传态保真度应在有效范围内",
+      "passed": true,
+      "details": "值=0.801972, 范围=[0.200000, 1.000000]"
+    },
+    {
+      "name": "|1⟩态传态保真度应在有效范围内",
+      "passed": true,
+      "details": "值=0.686313, 范围=[0.200000, 1.000000]"
+    },
+    {
+      "name": "|+⟩态传态保真度应在有效范围内",
+      "passed": true,
+      "details": "值=0.960310, 范围=[0.200000, 1.000000]"
+    }
+  ],
+  "failedCases": [],
+  "testConditions": {
+    "testState": "α=0.8, β=0.6",
+    "numTrials": 100,
+    "noiseTested": [
+      "amplitudeDamping",
+      "phaseDamping"
+    ]
+  }
+}

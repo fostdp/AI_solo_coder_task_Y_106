@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>量子纠缠隐形传态模拟器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔮 量子纠缠隐形传态模拟器</h1>
+      <p class="subtitle">Quantum Entanglement Teleportation Simulator (Fixed)</p>
+    </header>
+
+    <div class="main-content">
+      <div class="left-panel">
+        <div class="canvas-section">
+          <canvas id="quantumCanvas" width="700" height="400"></canvas>
+          <div class="canvas-labels">
+            <span class="label alice">👩 Alice (发送方)</span>
+            <span class="label channel">📡 量子通道</span>
+            <span class="label bob">👨 Bob (接收方)</span>
+          </div>
+        </div>
+
+        <div class="bloch-section">
+          <h3>🌐 布洛赫球可视化</h3>
+          <div class="bloch-container">
+            <canvas id="blochCanvas" width="350" height="350"></canvas>
+            <div class="bloch-info">
+              <h4>量子态参数</h4>
+              <div class="param-grid">
+                <div class="param-item">
+                  <span class="param-label">θ:</span>
+                  <span class="param-value" id="thetaValue">0.00°</span>
+                </div>
+                <div class="param-item">
+                  <span class="param-label">φ:</span>
+                  <span class="param-value" id="phiValue">0.00°</span>
+                </div>
+                <div class="param-item">
+                  <span class="param-label">x:</span>
+                  <span class="param-value" id="blochX">0.00</span>
+                </div>
+                <div class="param-item">
+                  <span class="param-label">y:</span>
+                  <span class="param-value" id="blochY">0.00</span>
+                </div>
+                <div class="param-item">
+                  <span class="param-label">z:</span>
+                  <span class="param-value" id="blochZ">1.00</span>
+                </div>
+              </div>
+              <div class="bloch-legend">
+                <div class="legend-item">
+                  <span class="legend-dot initial"></span>
+                  <span>初始态</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot final"></span>
+                  <span>传输后态</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-panel">
+        <div class="section">
+          <h3>📊 量子态制备</h3>
+          <div class="input-group">
+            <label>α (|0⟩ 幅度): <span id="alphaValue">1.00</span></label>
+            <input type="range" id="alphaSlider" min="0" max="1" step="0.01" value="1">
+          </div>
+          <div class="input-group">
+            <label>β 实部: <span id="betaRealValue">0.00</span></label>
+            <input type="range" id="betaRealSlider" min="-1" max="1" step="0.01" value="0">
+          </div>
+          <div class="input-group">
+            <label>β 虚部: <span id="betaImagValue">0.00</span></label>
+            <input type="range" id="betaImagSlider" min="-1" max="1" step="0.01" value="0">
+          </div>
+          <div class="state-display">
+            <div>初始态: |ψ⟩ = <span id="stateDisplay">1.00|0⟩ + 0.00|1⟩</span></div>
+            <div>P(|0⟩) = <span id="prob0">1.00</span>, P(|1⟩) = <span id="prob1">0.00</span></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>🔗 纠缠度控制</h3>
+          <div class="input-group">
+            <label>纠缠度: <span id="entanglementValue">1.00</span></label>
+            <input type="range" id="entanglementSlider" min="0" max="1" step="0.01" value="1">
+          </div>
+          <div class="warning-box" id="entanglementWarning" style="display: none;">
+            ⚠️ 纠缠度过低可能导致传态失败！
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>🔊 噪声参数</h3>
+          <div class="input-group">
+            <label>振幅阻尼: <span id="ampDampingValue">0.00</span></label>
+            <input type="range" id="ampDampingSlider" min="0" max="1" step="0.01" value="0">
+          </div>
+          <div class="input-group">
+            <label>相位阻尼: <span id="phaseDampingValue">0.00</span></label>
+            <input type="range" id="phaseDampingSlider" min="0" max="1" step="0.01" value="0">
+          </div>
+          <div class="input-group">
+            <label>消极化噪声: <span id="depolarizingValue">0.00</span></label>
+            <input type="range" id="depolarizingSlider" min="0" max="1" step="0.01" value="0">
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>⚛️ 操作控制</h3>
+          <button id="createEntanglement" class="btn btn-primary">创建纠缠对</button>
+          <button id="startTeleport" class="btn btn-success">开始隐形传态</button>
+          <button id="measure" class="btn btn-warning">测量量子比特</button>
+          <button id="reset" class="btn btn-secondary">重置</button>
+        </div>
+
+        <div class="section">
+          <h3>📈 传态结果</h3>
+          <div id="resultDisplay" class="result-box">
+            <p class="placeholder">等待执行隐形传态...</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>📝 传态历史</h3>
+          <div id="historyList" class="history-list">
+            <p class="placeholder">暂无记录</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>基于简化量子线路模型 | 平均保真度: <span id="avgFidelity">--</span> | 成功率: <span id="successRate">--</span></p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
